@@ -1,6 +1,7 @@
 import React from 'react';
 
 const Element = ({ name, price, change, color, loading }) => {
+    
 
     const getMetalColor = (color) => {
         switch (color) {
@@ -11,36 +12,26 @@ const Element = ({ name, price, change, color, loading }) => {
         }
     };
     return (
-        <div className={`backdrop-blur-sm rounded-3xl p-8 border border-white/10 max-w-4xl mx-auto`}>
-            <div className="flex justify-between items-start mb-8">
+        <div className={`backdrop-blur-sm w-full  rounded-3xl shade p-4 md:p-8 border border-white/10 mx-auto`}>
+            <div className="flex h-full  justify-between gap-3 items-start mb-8">
                 <div>
-                    <h2 className={`text-6xl font-black tracking-tighter mb-2 ${color}`}>
+                    <h2 className={`text-3xl md:text-5xl font-black tracking-tighter mb-2 ${color}`}>
                         {name}
                     </h2>
-                    <p className="text-gray-400 text-md uppercase tracking-widest">Live Spot Price</p>
+                    <p className="text-gray-400 text-xs md:text-md uppercase tracking-widest">Live Spot Price</p>
                 </div>
                 <div className="text-right">
-                    <div className={`${loading ? 'text-2xl text-gray-300' : 'text-5xl text-white'} font-mono font-bold mb-2`}>
+                    <div className={`${loading ? 'text-xl text-gray-300' : 'text-2xl md:text-5xl text-white'} font-mono font-bold mb-2`}>
                         {loading ? 'Loading...' : price}<span className='text-gray-100 text-lg'>/gm</span>
                     </div>
-                    <div className={`text-xl font-medium px-4 py-1 my-2 rounded-full inline-block ${change >= 0 ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400'
+                    <div className={`text-md md:text-lg font-medium px-4 py-1 my-2 rounded-full inline-block ${change >= 0 ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400'
                         }`}>
                         {loading ? '...' : change}%
                     </div>
                 </div>
             </div>
 
-            {/* Placeholder for chart */}
-
-
-            <div className="grid grid-cols-3 gap-6 mt-8">
-                {['24h High', '24h Low', 'Volume'].map((stat) => (
-                    <div key={stat} className="bg-black/20 p-4 rounded-xl border border-white/5">
-                        <p className="text-gray-500 text-sm mb-1">{stat}</p>
-                        <p className="text-xl font-semibold text-white">---</p>
-                    </div>
-                ))}
-            </div>
+            
         </div>
     );
 };

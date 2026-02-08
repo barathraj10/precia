@@ -73,7 +73,10 @@ const Content = ({ selectedMetal = 'gold' }) => {
     // Format data for display
     const formattedData = metalData ? {
         name: selectedMetal.charAt(0).toUpperCase() + selectedMetal.slice(1),
-        price: metalData.price_gram_24k ? metalData.price_gram_24k.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '---',
+        price24k: metalData.price_gram_24k ? metalData.price_gram_24k.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '---',
+        price22k: metalData.price_gram_22k ? metalData.price_gram_22k.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '---',
+        price21k: metalData.price_gram_21k ? metalData.price_gram_21k.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '---',
+        price18k: metalData.price_gram_18k ? metalData.price_gram_18k.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '---',
         change: metalData.chp ? metalData.chp.toFixed(2) : 0,
         color: getMetalColor(selectedMetal)
     } : {
@@ -82,6 +85,14 @@ const Content = ({ selectedMetal = 'gold' }) => {
         change: 0,
         color: getMetalColor(selectedMetal)
     };
+
+    const {price22k, price21k, price18k}=formattedData;
+
+    const prices={
+        "22K":price22k,
+        "21K":price21k,
+        "18K":price18k
+    }
 
     // if (error) {
     //     return (
@@ -93,11 +104,11 @@ const Content = ({ selectedMetal = 'gold' }) => {
     // }
 
     return (
-        <div className="pt-10">
+        <div className="flex flex-col h-full gap-3 justify-center px-10 py-15 sm:py-10 ">
             <header className="mb-12 flex justify-between items-center">
                 <div>
-                    <h1 className="text-3xl font-bold text-white mb-2">Dashboard</h1>
-                    <p className="text-gray-400">Welcome to your precious metal portfolio tracker.</p>
+                    <h1 className="text-3xl md:text-3xl font-bold text-white mb-2">Dashboard</h1>
+                    <p className="text-gray-400 text-sm">Welcome to your precious metal portfolio tracker.</p>
                 </div>
                 <div className="flex items-center gap-4">
                     <span className="flex h-3 w-3 relative">
@@ -110,13 +121,25 @@ const Content = ({ selectedMetal = 'gold' }) => {
                 </div>
             </header>
 
-            <Element
+            <Element className='w-full'
                 name={formattedData.name}
-                price={formattedData.price}
+                price={
+                    formattedData.price24k
+                    }
                 change={formattedData.change}
                 color={formattedData.color}
                 loading={loading}
             />
+
+            <h1 className='text-lg text-gray-300'>Other Prices</h1>
+            <div className="flex flex-col gap-3">
+                {Object.entries(prices).map(([label,value])=>(
+                <div key={label} className='flex bg-white/20 p-3 rounded-lg justify-between'>
+                   <p className=''>{label}</p>
+                   <p className=''>₹{value}/gm</p>
+                </div>
+            ))}
+            </div>
         </div>
     );
 };
